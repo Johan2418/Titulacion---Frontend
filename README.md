@@ -1,9 +1,28 @@
-# Sistema de Titulación: Frontend
+# Sistema de Titulación: frontend
 
-Frontend del **Sistema de Gestión del Proceso de Titulación**: asignación de temas, tutores y PAT. Este repositorio contiene **solo el frontend**; el backend (NestJS + PostgreSQL) se desarrolla en otro repositorio con la misma especificación y el mismo DER.
+[![CI](https://github.com/Johan2418/Titulacion---Frontend/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/Johan2418/Titulacion---Frontend/actions/workflows/ci.yml)
 
-- Plan de implementación: [`docs/PLAN-IMPLEMENTACION.md`](docs/PLAN-IMPLEMENTACION.md)
-- Contrato de API esperado del backend: [`docs/API-CONTRATO.md`](docs/API-CONTRATO.md)
+Aplicación web para gestionar el proceso de titulación universitaria: temas, postulaciones, grupos, tutores, entregas del PAT y reportes. Cada rol tiene sus propias pantallas: estudiante, docente, coordinador y administrador.
+
+Es un proyecto en equipo. Este repositorio contiene **solo el frontend**; la API, en NestJS y PostgreSQL, está en [`Titulacion_backend`](https://github.com/MarlonX-a/Titulacion_backend).
+
+![Seguimiento del estudiante, con los cinco pasos del proceso y su postulación](docs/images/seguimiento.png)
+
+| Catálogo de temas del estudiante                                                      | Postulaciones para el administrador                                                   |
+| ------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------- |
+| ![Temas disponibles, con filtros por línea, docente y tipo](docs/images/catalogo.png) | ![Tabla de postulaciones con tutor propuesto y estado](docs/images/postulaciones.png) |
+
+_Capturas con datos ficticios._
+
+## Decisiones técnicas
+
+- **Token fuera del almacenamiento del navegador.** El token de acceso vive solo en memoria y se renueva con una cookie `HttpOnly` y una cabecera CSRF.
+- **Una sola renovación a la vez.** La cookie de renovación cambia en cada uso. Por eso las peticiones simultáneas comparten la misma renovación, y las pestañas abiertas la hacen por turnos ([tests](src/auth/backend.test.ts)).
+- **Pantallas independientes del formato de la API.** Una capa de adaptación traduce las respuestas del backend a los tipos del dominio ([tests](src/api/adaptadores.test.ts)).
+- **Acceso por rol.** Las rutas comprueban el rol antes de mostrar la pantalla ([tests](src/auth/RoleGuard.test.tsx)). La autorización definitiva la aplica el backend.
+- **Contenedor sin privilegios.** Nginx sirve la aplicación con cabeceras de seguridad y límites de peticiones por IP.
+
+Más detalle en el [plan de implementación](docs/PLAN-IMPLEMENTACION.md) y el [contrato de la API](docs/API-CONTRATO.md).
 
 ## Stack
 
