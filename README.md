@@ -6,6 +6,14 @@ Aplicación web para gestionar el proceso de titulación universitaria: temas, p
 
 Es un proyecto en equipo. Este repositorio contiene **solo el frontend**; la API, en NestJS y PostgreSQL, está en [`Titulacion_backend`](https://github.com/MarlonX-a/Titulacion_backend).
 
+![Seguimiento del estudiante, con los cinco pasos del proceso y su postulación](docs/images/seguimiento.png)
+
+| Catálogo de temas del estudiante                                                      | Postulaciones para el administrador                                                   |
+| ------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------- |
+| ![Temas disponibles, con filtros por línea, docente y tipo](docs/images/catalogo.png) | ![Tabla de postulaciones con tutor propuesto y estado](docs/images/postulaciones.png) |
+
+_Capturas con datos ficticios._
+
 ## Decisiones técnicas
 
 - **Token fuera del almacenamiento del navegador.** El token de acceso vive solo en memoria y se renueva con una cookie `HttpOnly` y una cabecera CSRF.
