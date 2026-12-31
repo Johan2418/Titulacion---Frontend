@@ -66,7 +66,12 @@ const ESTADO_GENERACION: Record<string, string> = {
 }
 
 /** Progreso aproximado por etapa del worker: el sistema no informa un porcentaje exacto. */
-const PROGRESO_GENERACION: Record<string, number> = { EN_COLA: 15, PROCESANDO: 60, LISTO: 100, FALLIDO: 100 }
+const PROGRESO_GENERACION: Record<string, number> = {
+  EN_COLA: 15,
+  PROCESANDO: 60,
+  LISTO: 100,
+  FALLIDO: 100,
+}
 
 function BarraGeneracion({ estado }: { estado: string }) {
   const enCurso = estado === 'EN_COLA' || estado === 'PROCESANDO'
@@ -309,7 +314,9 @@ function CargaPatInverso({
         <Button
           type="button"
           size="sm"
-          disabled={!vista.puedeConfirmar || confirmar.isPending || (sinCoincidencia && !candidatoId)}
+          disabled={
+            !vista.puedeConfirmar || confirmar.isPending || (sinCoincidencia && !candidatoId)
+          }
           onClick={() =>
             confirmar.mutate({
               preparacionId: vista.preparacionId,
@@ -320,10 +327,18 @@ function CargaPatInverso({
           Confirmar datos
         </Button>
       )}
-      <Button type="button" size="sm" variant="outline" disabled={generar.isPending} onClick={() => generar.mutate()}>
+      <Button
+        type="button"
+        size="sm"
+        variant="outline"
+        disabled={generar.isPending}
+        onClick={() => generar.mutate()}
+      >
         Generar PAT
       </Button>
-      {integrante.pat.ultimaGeneracion && <BarraGeneracion estado={integrante.pat.ultimaGeneracion.estado} />}
+      {integrante.pat.ultimaGeneracion && (
+        <BarraGeneracion estado={integrante.pat.ultimaGeneracion.estado} />
+      )}
       {integrante.pat.ultimaGeneracion?.estado === 'LISTO' && (
         <Button
           type="button"
@@ -368,7 +383,8 @@ function VistaPrevia({ vista }: { vista: VistaPatInverso }) {
   return (
     <div className="space-y-1 text-xs">
       <p>
-        Tutor del Word: {vista.extraido.tutorSolicitado || 'sin nombre'} · coincidencia {vista.tutor.confianza}
+        Tutor del Word: {vista.extraido.tutorSolicitado || 'sin nombre'} · coincidencia{' '}
+        {vista.tutor.confianza}
         {vista.tutor.nombreSistema ? ` (${vista.tutor.nombreSistema})` : ''}
       </p>
       <p>Título en el Word: {vista.extraido.tituloProvisional}</p>
@@ -376,7 +392,8 @@ function VistaPrevia({ vista }: { vista: VistaPatInverso }) {
         <ul className="list-disc pl-4">
           {vista.diferencias.map((diferencia) => (
             <li key={`${diferencia.campo}-${diferencia.word}`}>
-              {diferencia.campo}: el Word dice «{diferencia.word}» y el sistema «{diferencia.sistema}». Se conserva el del sistema.
+              {diferencia.campo}: el Word dice «{diferencia.word}» y el sistema «
+              {diferencia.sistema}». Se conserva el del sistema.
             </li>
           ))}
         </ul>
@@ -392,13 +409,7 @@ function VistaPrevia({ vista }: { vista: VistaPatInverso }) {
   )
 }
 
-function PatIntegrante({
-  integrante,
-  equipo,
-}: {
-  integrante: IntegranteEquipo
-  equipo: Equipo
-}) {
+function PatIntegrante({ integrante, equipo }: { integrante: IntegranteEquipo; equipo: Equipo }) {
   const { pat } = integrante
   return (
     <div
@@ -435,7 +446,11 @@ function PatIntegrante({
           <Badge tono="muted">Sin entrega</Badge>
         )}
       </div>
-      <CargaPatInverso equipoId={equipo.id} integrante={integrante} candidatos={equipo.candidatos} />
+      <CargaPatInverso
+        equipoId={equipo.id}
+        integrante={integrante}
+        candidatos={equipo.candidatos}
+      />
     </div>
   )
 }
