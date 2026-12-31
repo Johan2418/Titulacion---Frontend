@@ -91,9 +91,9 @@ describe('ImportarTemas', () => {
       </QueryClientProvider>,
     )
     await user.click(screen.getByRole('combobox', { name: /Carrera/ }))
-    expect(
-      (await screen.findAllByRole('option')).map((o) => o.textContent),
-    ).toEqual(['Software — Facultad'])
+    expect((await screen.findAllByRole('option')).map((o) => o.textContent)).toEqual([
+      'Software — Facultad',
+    ])
   })
 
   it('valida, resuelve docentes y confirma enviando lo que espera el backend', async () => {

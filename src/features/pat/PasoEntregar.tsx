@@ -166,9 +166,7 @@ function Generacion({
         <Button
           variant="outline"
           onClick={() =>
-            descargarGeneracionPatWord(pid, aid, g.id).catch((e) =>
-              toast.error(mensajeErrorPat(e)),
-            )
+            descargarGeneracionPatWord(pid, aid, g.id).catch((e) => toast.error(mensajeErrorPat(e)))
           }
         >
           <DownloadIcon /> Descargar Word

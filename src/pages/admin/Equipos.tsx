@@ -434,8 +434,8 @@ export default function Equipos() {
           <Alert>
             <AlertTitle>El período no admite conformar equipos</AlertTitle>
             <AlertDescription>
-              Los equipos se conforman durante la postulación, con la postulación cerrada o durante la
-              titulación. Cambie el estado del período o seleccione otro.
+              Los equipos se conforman durante la postulación, con la postulación cerrada o durante
+              la titulación. Cambie el estado del período o seleccione otro.
             </AlertDescription>
           </Alert>
         )}
